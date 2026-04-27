@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Canteen - Student</title>
+    <link rel="stylesheet" href="student-styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Navigation Bar -->
+        <nav class="navbar">
+            <div class="nav-content">
+                <div class="logo">
+                    <h1>🍽️ Smart Canteen</h1>
+                </div>
+                <div class="nav-menu">
+                    <a href="#" class="nav-link" onclick="showPage('menu')">Menu</a>
+                    <a href="#" class="nav-link" onclick="showPage('orders')">My Orders</a>
+                    <a href="#" class="nav-link" onclick="showPage('profile')">Profile</a>
+                    <a href="#" class="nav-link" onclick="logout()">Logout</a>
+                </div>
+                <div class="notification-badge">
+                    <span id="notif-count" class="badge">0</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Login & Register Page -->
+            <div id="auth-page" class="page active">
+                <div class="auth-container">
+                    <div class="auth-form">
+                        <h2>Welcome to Smart Canteen</h2>
+                        <p>Login or Register to continue</p>
+                        
+                        <div class="form-tabs">
+                            <button class="tab-btn active" onclick="switchTab('login')">Login</button>
+                            <button class="tab-btn" onclick="switchTab('register')">Register</button>
+                        </div>
+
+                        <!-- Login Form -->
+                        <form id="login-form" class="tab-content active">
+                            <div class="form-group">
+                                <label for="login-email">Email</label>
+                                <input type="email" id="login-email" placeholder="Enter your email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="login-password">Password</label>
+                                <input type="password" id="login-password" placeholder="Enter your password" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Login</button>
+                        </form>
+
+                        <!-- Register Form -->
+                        <form id="register-form" class="tab-content">
+                            <div class="form-group">
+                                <label for="register-name">Full Name</label>
+                                <input type="text" id="register-name" placeholder="Enter your full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="register-email">Email</label>
+                                <input type="email" id="register-email" placeholder="Enter your email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="register-roll">Roll Number</label>
+                                <input type="text" id="register-roll" placeholder="Enter your roll number" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="register-phone">Phone</label>
+                                <input type="tel" id="register-phone" placeholder="Enter your phone number" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="register-dept">Department</label>
+                                <input type="text" id="register-dept" placeholder="Enter your department">
+                            </div>
+                            <div class="form-group">
+                                <label for="register-password">Password</label>
+                                <input type="password" id="register-password" placeholder="Create a password" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Register</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Menu Page -->
+            <div id="menu-page" class="page">
+                <div class="page-header">
+                    <h2>Canteen Menu</h2>
+                    <input type="search" id="search-items" placeholder="Search items..." onkeyup="searchItems()">
+                </div>
+
+                <div class="menu-container">
+                    <div class="categories">
+                        <button class="category-btn active" onclick="filterByCategory('All')">All</button>
+                        <div id="category-list"></div>
+                    </div>
+
+                    <div class="items-grid" id="items-grid">
+                        <!-- Menu items will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Cart Sidebar -->
+                <div class="cart-sidebar">
+                    <div class="cart-header">
+                        <h3>🛒 Cart</h3>
+                        <button class="close-btn" onclick="toggleCart()">✕</button>
+                    </div>
+                    <div class="cart-items" id="cart-items"></div>
+                    <div class="cart-summary">
+                        <div class="summary-row">
+                            <span>Subtotal:</span>
+                            <span id="subtotal">₹0</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Tax (5%):</span>
+                            <span id="tax">₹0</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Total:</span>
+                            <span id="total">₹0</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-success" onclick="placeOrder()" id="checkout-btn">Place Order</button>
+                    <button class="btn btn-secondary" onclick="clearCart()">Clear Cart</button>
+                </div>
+
+                <!-- Cart Toggle Button -->
+                <button class="cart-toggle-btn" onclick="toggleCart()">
+                    🛒 <span id="cart-count">0</span>
+                </button>
+            </div>
+
+            <!-- Orders Page -->
+            <div id="orders-page" class="page">
+                <div class="page-header">
+                    <h2>My Orders</h2>
+                </div>
+
+                <div class="orders-container">
+                    <div id="orders-list" class="orders-list">
+                        <!-- Orders will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Page -->
+            <div id="profile-page" class="page">
+                <div class="page-header">
+                    <h2>My Profile</h2>
+                </div>
+
+                <div class="profile-container">
+                    <form id="profile-form" class="profile-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="profile-name">Name</label>
+                                <input type="text" id="profile-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="profile-email">Email</label>
+                                <input type="email" id="profile-email" disabled>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="profile-phone">Phone</label>
+                                <input type="tel" id="profile-phone" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="profile-roll">Roll Number</label>
+                                <input type="text" id="profile-roll" disabled>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="profile-dept">Department</label>
+                                <input type="text" id="profile-dept">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Update Profile</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Modal -->
+    <div id="notification-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Notifications</h3>
+                <button class="close-btn" onclick="closeNotificationModal()">✕</button>
+            </div>
+            <div class="notifications-list" id="notifications-list">
+                <!-- Notifications will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Message Modal -->
+    <div id="message-modal" class="modal">
+        <div class="modal-content small">
+            <div id="message-text"></div>
+            <button class="btn btn-primary" onclick="closeMessageModal()">OK</button>
+        </div>
+    </div>
+
+    <script src="student-app.js"></script>
+</body>
+</html>

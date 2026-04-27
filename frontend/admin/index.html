@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Canteen - Admin Dashboard</title>
+    <link rel="stylesheet" href="admin-styles.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>🍽️ Canteen Admin</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" onclick="showDashboard('dashboard')">
+                    <span class="icon">📊</span> Dashboard
+                </a>
+                <a href="#" class="nav-item" onclick="showDashboard('orders')">
+                    <span class="icon">📋</span> Orders
+                </a>
+                <a href="#" class="nav-item" onclick="showDashboard('menu')">
+                    <span class="icon">🍳</span> Menu Items
+                </a>
+                <a href="#" class="nav-item" onclick="showDashboard('reports')">
+                    <span class="icon">📈</span> Reports
+                </a>
+                <a href="#" class="nav-item" onclick="showDashboard('feedback')">
+                    <span class="icon">⭐</span> Feedback
+                </a>
+                <a href="#" class="nav-item" onclick="logout()">
+                    <span class="icon">🚪</span> Logout
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <div class="topbar">
+                <div class="topbar-content">
+                    <h1 id="page-title">Dashboard</h1>
+                    <div class="admin-info">
+                        <span id="admin-name">Admin</span>
+                        <span class="time" id="current-time"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Page -->
+            <div id="dashboard" class="page active">
+                <div class="dashboard-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">📦</div>
+                        <div class="stat-content">
+                            <div class="stat-label">Pending Orders</div>
+                            <div class="stat-value" id="stat-pending">0</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🔄</div>
+                        <div class="stat-content">
+                            <div class="stat-label">Preparing</div>
+                            <div class="stat-value" id="stat-preparing">0</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-content">
+                            <div class="stat-label">Ready</div>
+                            <div class="stat-value" id="stat-ready">0</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-content">
+                            <div class="stat-label">Today's Revenue</div>
+                            <div class="stat-value" id="stat-revenue">₹0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-charts">
+                    <div class="chart-container">
+                        <h3>Orders Status Breakdown</h3>
+                        <canvas id="status-chart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Revenue Trend</h3>
+                        <canvas id="revenue-chart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orders Page -->
+            <div id="orders" class="page">
+                <div class="page-actions">
+                    <button class="btn btn-primary" onclick="refreshOrders()">🔄 Refresh</button>
+                    <select id="status-filter" onchange="filterOrders()">
+                        <option value="">All Statuses</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Preparing">Preparing</option>
+                        <option value="Ready">Ready</option>
+                    </select>
+                </div>
+
+                <div class="orders-container">
+                    <div id="orders-list" class="orders-list">
+                        <!-- Orders will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Menu Items Page -->
+            <div id="menu" class="page">
+                <div class="page-actions">
+                    <button class="btn btn-success" onclick="showAddItemModal()">+ Add Menu Item</button>
+                    <input type="search" id="menu-search" placeholder="Search items..." onkeyup="searchMenuItems()">
+                </div>
+
+                <div class="menu-items-container">
+                    <div id="menu-items" class="menu-items-grid">
+                        <!-- Menu items will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports Page -->
+            <div id="reports" class="page">
+                <div class="reports-container">
+                    <div class="report-section">
+                        <h3>Today's Sales Report</h3>
+                        <div class="report-content">
+                            <div class="report-row">
+                                <span>Total Orders:</span>
+                                <span id="report-total-orders">0</span>
+                            </div>
+                            <div class="report-row">
+                                <span>Completed Orders:</span>
+                                <span id="report-completed-orders">0</span>
+                            </div>
+                            <div class="report-row">
+                                <span>Total Revenue:</span>
+                                <span id="report-total-revenue">₹0</span>
+                            </div>
+                            <div class="report-row">
+                                <span>Average Order Value:</span>
+                                <span id="report-avg-value">₹0</span>
+                            </div>
+                            <div class="report-row">
+                                <span>Most Ordered Item:</span>
+                                <span id="report-most-ordered">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="report-section">
+                        <h3>Custom Report</h3>
+                        <div class="form-row">
+                            <div>
+                                <label>Select Date:</label>
+                                <input type="date" id="report-date">
+                            </div>
+                            <button class="btn btn-primary" onclick="generateCustomReport()">Generate Report</button>
+                        </div>
+                        <div id="custom-report-content" style="margin-top: 20px;"></div>
+                    </div>
+
+                    <div class="report-section">
+                        <h3>Monthly Report</h3>
+                        <div class="form-row">
+                            <div>
+                                <label>Select Month:</label>
+                                <input type="month" id="report-month">
+                            </div>
+                            <button class="btn btn-primary" onclick="generateMonthlyReport()">Generate Report</button>
+                        </div>
+                        <div id="monthly-report-content" style="margin-top: 20px;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feedback Page -->
+            <div id="feedback" class="page">
+                <div class="feedback-container">
+                    <div class="feedback-stats">
+                        <div class="stat-card">
+                            <div class="stat-icon">⭐</div>
+                            <div class="stat-content">
+                                <div class="stat-label">Average Rating</div>
+                                <div class="stat-value" id="feedback-avg-rating">0/5</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">📝</div>
+                            <div class="stat-content">
+                                <div class="stat-label">Total Feedback</div>
+                                <div class="stat-value" id="feedback-total">0</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="feedback-list" id="feedback-list">
+                        <!-- Feedback will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Auth Modal (for login) -->
+    <div id="auth-modal" class="modal active">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Admin Login</h2>
+            </div>
+            <form id="admin-login-form" onsubmit="handleAdminLogin(event)">
+                <div class="form-group">
+                    <label for="admin-email">Email</label>
+                    <input type="email" id="admin-email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label for="admin-password">Password</label>
+                    <input type="password" id="admin-password" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Menu Item Modal -->
+    <div id="menu-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Menu Item</h2>
+                <button class="close-btn" onclick="closeMenuModal()">✕</button>
+            </div>
+            <form id="menu-form" onsubmit="handleAddMenuItem(event)">
+                <div class="form-group">
+                    <label for="item-name">Item Name</label>
+                    <input type="text" id="item-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="item-description">Description</label>
+                    <textarea id="item-description"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="item-category">Category</label>
+                        <input type="text" id="item-category" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="item-price">Price (₹)</label>
+                        <input type="number" id="item-price" step="0.01" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="item-prep-time">Prep Time (minutes)</label>
+                    <input type="number" id="item-prep-time" value="15">
+                </div>
+                <button type="submit" class="btn btn-success">Add Item</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Message Modal -->
+    <div id="message-modal" class="modal">
+        <div class="modal-content small">
+            <div id="message-text"></div>
+            <button class="btn btn-primary" onclick="closeMessageModal()">OK</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="admin-app.js"></script>
+</body>
+</html>
