@@ -1,0 +1,13 @@
+.git
+.gitignore
+README.md
+API_REFERENCE.md
+FILE_INDEX.md
+INSTALLATION.md
+PROJECT_SUMMARY.md
+QUICK_REFERENCE.md
+database
+node_modules
+npm-debug.log
+.idea
+.vscode

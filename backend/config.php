@@ -1,9 +1,9 @@
 <?php
 // Database Configuration
-define('DB_HOST', 'localhost');
-define('DB_USER', 'root');
-define('DB_PASS', '');
-define('DB_NAME', 'smart_canteen');
+define('DB_HOST', getenv('DB_HOST') ?: 'localhost');
+define('DB_USER', getenv('DB_USER') ?: 'root');
+define('DB_PASS', getenv('DB_PASS') ?: '');
+define('DB_NAME', getenv('DB_NAME') ?: 'smart_canteen');
 
 // Try to connect to database
 try {
@@ -21,13 +21,13 @@ try {
 }
 
 // JWT Configuration
-define('JWT_SECRET', 'your-secret-key-change-this-in-production');
+define('JWT_SECRET', getenv('JWT_SECRET') ?: 'your-secret-key-change-this-in-production');
 define('JWT_ALGORITHM', 'HS256');
-define('JWT_EXPIRATION', 86400); // 24 hours
+define('JWT_EXPIRATION', (int)(getenv('JWT_EXPIRATION') ?: 86400)); // 24 hours
 
 // App Configuration
-define('APP_NAME', 'Smart Canteen');
-define('APP_URL', 'http://localhost/smart-canteen-app');
+define('APP_NAME', getenv('APP_NAME') ?: 'Smart Canteen');
+define('APP_URL', getenv('APP_URL') ?: 'http://localhost/smart-canteen-app');
 define('UPLOAD_DIR', __DIR__ . '/uploads/');
 
 // Notification Configuration

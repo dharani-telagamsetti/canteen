@@ -1,6 +1,6 @@
 // Smart Canteen Student App - JavaScript
 
-const API_URL = window.location.origin + window.location.pathname.replace(/\/frontend\/.*$/, '/backend/api.php');
+const API_URL = window.location.origin + (window.location.pathname.match(/\/frontend\/.*$/) ? window.location.pathname.replace(/\/frontend\/.*$/, '/backend/api.php') : '/backend/api.php');
 let currentUser = null;
 let cart = [];
 let authToken = null;

@@ -1,0 +1,15 @@
+services:
+  - type: web_service
+    name: smart-canteen-app
+    env: docker
+    region: oregon
+    branch: main
+    plan: free
+    dockerfilePath: Dockerfile
+    envVars:
+      - key: DB_HOST
+      - key: DB_USER
+      - key: DB_PASS
+      - key: DB_NAME
+      - key: JWT_SECRET
+      - key: APP_URL
